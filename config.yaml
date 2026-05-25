@@ -1,0 +1,199 @@
+# MiMo Token Tools Configuration
+# ================================
+
+# Chain Configuration
+chains:
+  mimo:
+    rpc_url: "https://rpc.mimo.com"
+    chain_id: 1001
+    explorer: "https://scan.mimo.com"
+    symbol: "MIMO"
+    gas_price_gwei: 20
+    block_time: 2
+    
+  # Optional: Multi-chain support
+  ethereum:
+    rpc_url: "https://eth.llamarpc.com"
+    chain_id: 1
+    explorer: "https://etherscan.io"
+    symbol: "ETH"
+    
+  bsc:
+    rpc_url: "https://bsc-dataseed.binance.org"
+    chain_id: 56
+    explorer: "https://bscscan.com"
+    symbol: "BNB"
+
+# Scanner Configuration
+scanner:
+  default_chain: "mimo"
+  interval_seconds: 60
+  max_tokens_per_scan: 100
+  filters:
+    min_liquidity_usd: 1000
+    max_holder_count: 10000
+    require_verified_contract: true
+    exclude_meme_coins: false
+    min_market_cap: 10000
+    
+  # Whitelist hunting specific
+  whitelist_detection:
+    enabled: true
+    keywords:
+      - "whitelist"
+      - "wl"
+      - "presale"
+      - "early"
+      - "seed"
+      - "private"
+    quality_threshold: 70
+
+# Token Launcher Configuration
+launcher:
+  default_gas_limit: 2000000
+  gas_price_strategy: "medium"  # slow, medium, fast
+  confirmation_blocks: 2
+  
+  # Default token parameters
+  defaults:
+    decimals: 18
+    total_supply: 1000000000
+    
+  # Token features
+  features:
+    burnable: true
+    mintable: true
+    pausable: true
+    anti_whale: true
+    transaction_limit: false
+    
+  # Fee structure (percentage)
+  fees:
+    deploy_fee: 0.1
+    tax_percentage: 2.0
+    max_tax_percentage: 10.0
+
+# Airdrop Hunter Configuration
+airdrop_hunter:
+  enabled: true
+  check_interval: 300  # 5 minutes
+  
+  # Auto-claim settings
+  auto_claim:
+    enabled: false  # WARNING: Auto-claim can be risky!
+    max_gas_price: 50
+    min_value_usd: 10
+    
+  # Eligibility checking
+  eligibility:
+    check_contract_verification: true
+    check_holder_distribution: true
+    min_holders: 100
+    max_concentration: 30  # Max percentage held by top 10 holders
+
+# Portfolio Tracker
+portfolio:
+  update_interval: 60
+  track_tokens: true
+  track_nfts: false
+  
+  # Alert thresholds
+  alerts:
+    price_change_percentage: 10
+    volume_spike_multiplier: 3
+    whale_movement_threshold: 100000
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  rate_limit: 100
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8501"
+    
+  # Swagger/OpenAPI
+  docs_url: "/docs"
+  redoc_url: "/redoc"
+
+# Security Settings
+security:
+  private_key_encryption: true
+  rate_limiting: true
+  input_validation: true
+  contract_verification: true
+  
+  # IP Whitelisting (optional)
+  ip_whitelist:
+    enabled: false
+    allowed_ips:
+      - "127.0.0.1"
+      - "::1"
+      
+  # JWT Settings (for API auth)
+  jwt:
+    secret_key: "your-secret-key-change-in-production"
+    algorithm: "HS256"
+    expiration_hours: 24
+
+# Database Configuration
+database:
+  url: "sqlite:///data/mimo_tools.db"
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+  
+  # Backup settings
+  backup:
+    enabled: true
+    interval_hours: 24
+    keep_days: 7
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/mimo_tools.log"
+  max_size_mb: 10
+  backup_count: 5
+  
+  # Separate log files
+  files:
+    scanner: "logs/scanner.log"
+    launcher: "logs/launcher.log"
+    api: "logs/api.log"
+    security: "logs/security.log"
+
+# Feature Flags
+features:
+  scam_detection: true
+  ai_analysis: false  # Requires torch and transformers
+  social_sentiment: false  # Requires Twitter API
+  multi_chain: false
+  mobile_notifications: false
+  
+  # Experimental features
+  experimental:
+    predictive_analysis: false
+    automated_trading: false
+    smart_contract_audit: false
+
+# Monitoring & Metrics
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  
+  # Health check endpoints
+  health_checks:
+    - name: "rpc_connection"
+      interval: 30
+      timeout: 5
+      
+    - name: "database_connection"
+      interval: 60
+      timeout: 2
+      
+    - name: "api_endpoints"
+      interval: 120
+      timeout: 10
